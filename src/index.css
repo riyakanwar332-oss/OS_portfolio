@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=Fira+Code:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cyberpunk Neon OS Theme */
+    --os-bg: #000000;
+    --os-cyan: #00ffff;
+    --os-cyan-dim: #4a7a7a;
+    --os-cyan-glow: #001a2e;
+    --os-magenta: #ff00ff;
+    --os-yellow: #ffff00;
+    --os-text: #c8f0f0;
+    --os-text-dim: #4a7a7a;
+    --os-window-bg: #0a0a0f;
+    --os-window-title: #050510;
+    --os-border: rgba(0, 255, 255, 0.25);
+    --os-green: #00ff41;
+    
+    /* shadcn overrides */
+    --background: 0 0% 0%;
+    --foreground: 180 100% 88%;
+    --card: 240 20% 4%;
+    --card-foreground: 180 100% 88%;
+    --popover: 240 20% 4%;
+    --popover-foreground: 180 100% 88%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 300 100% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 10% 15%;
+    --muted-foreground: 180 20% 40%;
+    --accent: 180 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 60 100% 50%;
+    --destructive-foreground: 0 0% 0%;
+    --border: 180 100% 50%;
+    --input: 180 100% 50%;
+    --ring: 180 100% 50%;
+    --radius: 0.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html, body, #root {
+    @apply h-full w-full overflow-hidden;
+  }
+  
+  body {
+    @apply bg-black text-[#c8f0f0];
+    font-family: 'Share Tech Mono', monospace;
+    cursor: none;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #00ffff40;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00ffff60;
+  }
+  
+  /* Selection */
+  ::selection {
+    background: #00ffff40;
+    color: #c8f0f0;
+  }
+}
+
+@layer components {
+  /* Desktop wallpaper with holographic grid */
+  .os-desktop {
+    background: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(0, 255, 255, 0.03) 39px,
+        rgba(0, 255, 255, 0.03) 40px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 39px,
+        rgba(0, 255, 255, 0.03) 39px,
+        rgba(0, 255, 255, 0.03) 40px
+      ),
+      radial-gradient(
+        ellipse at center,
+        #001a2e 0%,
+        #000000 70%
+      );
+  }
+  
+  /* Neon glow effects */
+  .neon-glow {
+    box-shadow: 
+      0 0 5px var(--os-cyan),
+      0 0 10px var(--os-cyan),
+      0 0 20px var(--os-cyan);
+  }
+  
+  .neon-border {
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    box-shadow: 
+      0 0 20px rgba(0, 255, 255, 0.1),
+      inset 0 0 20px rgba(0, 255, 255, 0.05);
+  }
+  
+  .neon-text {
+    text-shadow: 
+      0 0 5px var(--os-cyan),
+      0 0 10px var(--os-cyan);
+  }
+  
+  /* Window chrome */
+  .os-window {
+    background: var(--os-window-bg);
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    box-shadow: 
+      0 0 30px rgba(0, 255, 255, 0.1),
+      0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+  
+  .os-window-titlebar {
+    background: linear-gradient(
+      90deg,
+      #050510 0%,
+      #050510 70%,
+      rgba(0, 255, 255, 0.08) 100%
+    );
+  }
+  
+  /* Taskbar */
+  .os-taskbar {
+    background: #050510;
+    border-top: 1px solid rgba(0, 255, 255, 0.2);
+  }
+  
+  /* Terminal styling */
+  .terminal-text {
+    font-family: 'Fira Code', monospace;
+    color: #00ff41;
+  }
+  
+  /* Blinking cursor */
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  
+  .cursor-blink {
+    animation: blink 1s step-end infinite;
+  }
+  
+  /* Scanline flicker */
+  @keyframes scanline-flicker {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+  
+  .scanline-flicker {
+    animation: scanline-flicker 4s ease-in-out infinite;
+  }
+  
+  /* Glitch effect */
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+  
+  .glitch-text {
+    animation: glitch 0.3s ease-in-out;
+  }
+  
+  /* Progress bar animation */
+  @keyframes progress-fill {
+    from { width: 0%; }
+    to { width: 100%; }
+  }
+  
+  /* Pulse glow */
+  @keyframes pulse-glow {
+    0%, 100% { 
+      box-shadow: 0 0 5px var(--os-cyan), 0 0 10px var(--os-cyan);
+    }
+    50% { 
+      box-shadow: 0 0 15px var(--os-magenta), 0 0 25px var(--os-magenta);
+    }
+  }
+  
+  .pulse-glow:hover {
+    animation: pulse-glow 0.5s ease-in-out;
+  }
+  
+  /* Skill bar animation */
+  @keyframes skill-fill {
+    from { width: 0%; }
+  }
+  
+  /* Marquee */
+  @keyframes marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  
+  .marquee {
+    animation: marquee 10s linear infinite;
+  }
+  
+  /* Visualizer bars */
+  @keyframes visualizer-bar {
+    0%, 100% { height: 20%; }
+    50% { height: 80%; }
+  }
+}
+
+/* Disable default cursor everywhere */
+* {
+  cursor: none !important;
+}
+
+/* But allow pointer events */
+a, button, [role="button"] {
+  pointer-events: auto;
+}
